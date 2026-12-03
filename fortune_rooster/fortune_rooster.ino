@@ -13,6 +13,13 @@
 
 Servo servo;
 
+const bool DEMO_MODE = false;
+
+#define BUTTON_LEFT 0
+
+int demoIndex = -1;
+bool lastButtonState = HIGH;
+
 TFT_eSPI tft = TFT_eSPI(); 
 
 const char* ssid = "Barnard Guest";
@@ -67,6 +74,66 @@ void setup() {
   } else {
     Serial.println("WiFi not connected");
   }
+
+  pinMode(BUTTON_LEFT, INPUT_PULLUP);
+
+  if (DEMO_MODE) {
+    demoWeather();
+    return;
+  }
+}
+
+void demoWeather() {
+  demoIndex = (demoIndex + 1) % 5;
+
+  int code;
+
+  switch (demoIndex) {
+    case 0: // Sunny
+      code = 0;
+      weather.temp = 23;
+      weather.high = 26;
+      weather.low = 18;
+      weather.precipProb = 5;
+      break;
+
+    case 1: // Cloudy
+      code = 3;
+      weather.temp = 16;
+      weather.high = 19;
+      weather.low = 12;
+      weather.precipProb = 20;
+      break;
+
+    case 2: // Rainy
+      code = 63;
+      weather.temp = 12;
+      weather.high = 15;
+      weather.low = 8;
+      weather.precipProb = 90;
+      break;
+
+    case 3: // Stormy
+      code = 95;
+      weather.temp = 18;
+      weather.high = 21;
+      weather.low = 14;
+      weather.precipProb = 100;
+      break;
+
+    case 4: // Snowy
+      code = 73;
+      weather.temp = -2;
+      weather.high = 0;
+      weather.low = -5;
+      weather.precipProb = 85;
+      break;
+  }
+
+  weather.mood = getMood(code);
+  weather.condition = getWeatherCondition(weather.mood);
+
+  updateDisplay();
 }
 
 // retrieves chicken mood depending on weather code
@@ -109,6 +176,7 @@ void updateMood() {
   int angleMin;
   int angleMax;
   int stepDelay; // ms per 1º step
+  int angleStep = 1;
 
   switch (weather.mood) {
     // enthusiastic waving
@@ -116,6 +184,7 @@ void updateMood() {
       angleMin = 45;
       angleMax = 115;
       stepDelay = 10;
+      angleStep = 5;
       break;
     
     // gentle waving
@@ -144,7 +213,8 @@ void updateMood() {
     case COLD:
       angleMin = 55;
       angleMax = 65;
-      stepDelay = 10;
+      stepDelay = 5;
+      angleStep = 5;
       break;
 
     default:
@@ -152,12 +222,12 @@ void updateMood() {
   }
 
   // sweep upward
-  for (int pos = angleMin; pos <= angleMax; pos += 1) {
+  for (int pos = angleMin; pos <= angleMax; pos += angleStep) {
     servo.write(pos);
     delay(stepDelay);
   }
   // sweep downward
-  for (int pos = angleMax; pos >= angleMin; pos -= 1) {
+  for (int pos = angleMax; pos >= angleMin; pos -= angleStep) {
     servo.write(pos);
     delay(stepDelay);
   }
@@ -405,9 +475,6 @@ void fetchWeather() {
     weather.low = (double)responseJSON["daily"]["temperature_2m_min"][0];
     weather.precipProb = (double)responseJSON["daily"]["precipitation_probability_max"][0];
 
-    // update waving motion
-    // updateMood();
-
     // redraw display
     updateDisplay();
   }
@@ -417,10 +484,22 @@ void fetchWeather() {
 }
 
 void loop() {
-  // fetch weather every 15 min
-  if (millis() - lastFetch >= FETCH_INTERVAL) {
-    fetchWeather();
-    lastFetch = millis();
+  if (DEMO_MODE) {
+    bool buttonState = digitalRead(BUTTON_LEFT);
+
+    if (lastButtonState == HIGH && buttonState == LOW) {
+      demoWeather();
+      delay(30); // basic debounce
+    }
+
+    lastButtonState = buttonState;
+  }
+  else {
+    // Fetch live weather every 15 minutes
+    if (millis() - lastFetch >= FETCH_INTERVAL) {
+      fetchWeather();
+      lastFetch = millis();
+    }
   }
 
   updateMood();
