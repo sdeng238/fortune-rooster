@@ -3,13 +3,13 @@
 The fortune rooster expresses its mood through wing movements in response to real-time weather conditions. It conveys more detailed weather information and a fortune message through the ESP32 board display held in its other wing. 
 
 ## Requirements
-### Software:
+### Software
 
 Arduino 2.3.10 (may support lower)
 ESP32 boards package by Espressif Systems
 TTGO T-Display USB-to-serial driver (CHXXX)
 
-### Hardware:
+### Hardware
 
 LILYGO ESP32 TTGO T-Display board
 A USB-C cable for power and communication
