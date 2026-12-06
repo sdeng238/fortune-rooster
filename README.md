@@ -7,19 +7,18 @@ Inspired by the traditional fortune cat (*maneki-neko*), the Fortune Rooster is 
 ## Features
 
 - Retrieves weather data from the [Open-Meteo API](https://open-meteo.com/) every 15 minutes
-- Expresses five distinct moods through servo-controlled wing movements:
-
-  | Weather | Mood | Wing Movement |
-  | --- | --- | --- |
-  | Sunny | Happy | Fast, enthusiastic waving |
-  | Cloudy | Relaxed | Slow, gentle waving |
-  | Rainy | Sad | Slowly drooping to rest |
-  | Stormy | Nervous | Short, jittery movements |
-  | Snowy | Cold | Small, rapid shivers |
-
 - Displays the current temperature, weather conditions, daily high and low temperatures, and precipitation probability
 - Adapts its display colors, weather icons, and fortune messages to its mood
 - Supports a demo mode for simulating different weather conditions
+- Expresses five distinct moods through servo-controlled wing movements:
+
+| Weather | Mood | Wing Movement |
+| --- | --- | --- |
+| Sunny | Happy | Fast, enthusiastic waving |
+| Cloudy | Relaxed | Slow, gentle waving |
+| Rainy | Sad | Slowly drooping to rest |
+| Stormy | Nervous | Short, jittery movements |
+| Snowy | Cold | Small, rapid shivers |
 
 ## Requirements
 
