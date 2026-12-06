@@ -88,7 +88,7 @@ Inspired by the traditional fortune cat (*maneki-neko*), the Fortune Rooster is 
 4. Attach the servo horn to the moving wing using hot glue, then secure the horn onto the servo shaft.
 5. Connect the servo motor to the ESP32 using jumper wires according to the diagram below.
 6. Route the wires through the hollow body and position the ESP32 vertically against the stationary wing.
-7. Connect the ESP32 to a suitable USB power supply and verify that the moving wing can rotate freely. Adjust the servo angles in the sketch if necessary.
+7. Connect the ESP32 to your computer and verify that the moving wing can rotate freely. Adjust the servo angles if necessary.
 
 ## Diagram
 
