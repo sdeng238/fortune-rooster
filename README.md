@@ -9,13 +9,13 @@ Inspired by the traditional fortune cat (*maneki-neko*), the Fortune Rooster is 
 - Retrieves weather data from the [Open-Meteo API](https://open-meteo.com/) every 15 minutes
 - Expresses five distinct moods through servo-controlled wing movements:
 
-| Weather | Mood | Wing Movement |
-| --- | --- | --- |
-| Sunny | Happy | Fast, enthusiastic waving |
-| Cloudy | Relaxed | Slow, gentle waving |
-| Rainy | Sad | Slowly drooping to rest |
-| Stormy | Nervous | Short, jittery movements |
-| Snowy | Cold | Small, rapid shivers |
+  | Weather | Mood | Wing Movement |
+  | --- | --- | --- |
+  | Sunny | Happy | Fast, enthusiastic waving |
+  | Cloudy | Relaxed | Slow, gentle waving |
+  | Rainy | Sad | Slowly drooping to rest |
+  | Stormy | Nervous | Short, jittery movements |
+  | Snowy | Cold | Small, rapid shivers |
 
 - Displays the current temperature, weather conditions, daily high and low temperatures, and precipitation probability
 - Adapts its display colors, weather icons, and fortune messages to its mood
@@ -70,6 +70,7 @@ Inspired by the traditional fortune cat (*maneki-neko*), the Fortune Rooster is 
 
 #### 3D Printing
 
+The rooster enclosure is adapted from [this 3D model on Thingiverse](https://www.thingiverse.com/thing:6048816) and modified in Onshape to accommodate the servo motor and internal wiring.
 1. Download and install [UltiMaker Cura](https://ultimaker.com/software/ultimaker-cura/).
 2. Download and extract `3d_cads.zip`.
 3. Import `3d_cads/rooster_body.stl` and `3d_cads/rooster_wing.stl` into UltiMaker Cura.
