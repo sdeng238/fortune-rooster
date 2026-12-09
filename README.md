@@ -41,7 +41,6 @@ Inspired by the traditional fortune cat (*maneki-neko*), the Fortune Rooster is 
 - 3 × male-to-female jumper wires
 - 3D printer
 - White PLA filament
-- Hot glue gun and glue sticks
 - Pliers and flush cutters for support removal
 - Yellow, pink, and black markers
 
@@ -85,8 +84,8 @@ The rooster enclosure is adapted from [this 3D model on Thingiverse](https://www
 1. Carefully remove the support structures using pliers and flush cutters.
 2. Color the rooster's facial features and other details using markers.
 3. Secure the SG90 servo motor inside the hollow rooster body, aligning its output shaft with the side opening.
-4. Attach the servo horn to the moving wing using hot glue, then secure the horn onto the servo shaft.
-5. Connect the servo motor to the ESP32 using jumper wires according to the diagram below.
+4. Attach the servo horn wing onto the servo shaft.
+5. Connect the servo motor to the ESP32 using jumper wires according to the image below.
 6. Route the wires through the hollow body and position the ESP32 vertically against the stationary wing. 
 7. Connect the ESP32 to your computer and verify that the moving wing can rotate freely. Adjust the servo angles if necessary.
 <img width="500" alt="3D printed enclosure with servo wiring" src="https://github.com/user-attachments/assets/2f643238-01ff-42dc-a5b9-a099fb9acf3a" />
