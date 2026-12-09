@@ -87,9 +87,6 @@ The rooster enclosure is adapted from [this 3D model on Thingiverse](https://www
 3. Secure the SG90 servo motor inside the hollow rooster body, aligning its output shaft with the side opening.
 4. Attach the servo horn to the moving wing using hot glue, then secure the horn onto the servo shaft.
 5. Connect the servo motor to the ESP32 using jumper wires according to the diagram below.
-6. Route the wires through the hollow body and position the ESP32 vertically against the stationary wing.
+6. Route the wires through the hollow body and position the ESP32 vertically against the stationary wing. 
 7. Connect the ESP32 to your computer and verify that the moving wing can rotate freely. Adjust the servo angles if necessary.
-
-## Diagram
-
-The following diagram illustrates the hardware connections and final assembly of the Fortune Rooster.
+<img width="4272" height="3204" alt="CDDF1B01-7DD5-492D-B4D1-5A94AC6E46B6_1_201_a" src="https://github.com/user-attachments/assets/2f643238-01ff-42dc-a5b9-a099fb9acf3a" />
